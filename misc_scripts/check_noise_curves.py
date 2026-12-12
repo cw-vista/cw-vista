@@ -46,7 +46,7 @@ for filename in sorted(args.filenames):
         raise ValueError(msg)
 
     with io.TextIOWrapper(
-        gzip.GzipFile(filename, "wb", mtime=0), encoding="utf-8"
+        gzip.GzipFile(filename, "wb", compresslevel=9, mtime=0), encoding="utf-8"
     ) as f:
         f.write(comment + "\n")
         f.write(h.group(1) + "\t" + h.group(2) + "\n")
